@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sessão — Luxury Wheels{% endblock %}
+
+{% block extra_css %}
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .login-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('{{ url_for("static", filename="images/inner-page-bg.jpg") }}') no-repeat center center / cover;
+      position: relative;
+    }
+    .login-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+    }
+    .login-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(17, 17, 17, 0.9);
+      border: 1px solid #b30000;
+      border-radius: 16px;
+      box-shadow: 0 0 15px rgba(230, 0, 0, 0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-box h3 {
+      text-align: center;
+      color: #e60000;
+      margin-bottom: 25px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .form-label {
+      color: #ccc;
+      font-weight: 500;
+    }
+    .form-control {
+      background: #1a1a1a;
+      color: #fff;
+      border: 1px solid #333;
+    }
+    .form-control:focus {
+      border-color: #e60000;
+      box-shadow: 0 0 5px rgba(230, 0, 0, 0.3);
+    }
+    .login-links a {
+      color: #e60000;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .login-links a:hover {
+      text-decoration: underline;
+    }
+    .alert {
+      border-radius: 8px;
+      background-color: rgba(230, 0, 0, 0.1);
+      border: 1px solid #e60000;
+      color: #fff;
+    }
+{% endblock %}
+
+{% block content %}
+  <div class="login-container">
+    <div class="login-box">
+      <h3><i class="fa-solid fa-user me-2"></i>Iniciar Sessão</h3>
+
+      {% if mensagem %}
+        <div class="alert text-center mt-2">{{ mensagem }}</div>
+      {% endif %}
+
+      <form action="{{ url_for('login') }}" method="POST">
+        <div class="mb-3">
+          <label for="username" class="form-label">Usuário</label>
+          <input type="text" class="form-control" id="username" name="nameForm" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Senha</label>
+          <input type="password" class="form-control" id="password" name="senhaForm" required>
+        </div>
+        <button type="submit" class="btn btn-custom w-100">Entrar</button>
+      </form>
+
+      <div class="login-links text-center mt-3">
+        <a href="{{ url_for('registrar') }}">Não tem conta? Cadastre-se</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

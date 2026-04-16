@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Carros — Luxury Wheels{% endblock %}
+
+{% block extra_css %}
+    /* Cards */
+    .card {
+      background-color: #1e1e1e;
+      border: none;
+      border-radius: 15px;
+      color: #f5f5f5;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(255,0,0,0.3);
+    }
+    .card img {
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+    .price { font-size: 1.1rem; color: #e60000; font-weight: 600; }
+
+    .btn-primary {
+      background-color: #e60000;
+      border: none; border-radius: 30px;
+      font-weight: 600; transition: 0.3s ease;
+    }
+    .btn-primary:hover { background-color: #b30000; transform: translateY(-2px); }
+
+    .filter-box {
+      background: #1b1b1b;
+      border: 1px solid #b30000;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    .filter-box label { color: #ddd; font-weight: 500; }
+
+    .form-select {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      color: #f5f5f5;
+      border-radius: 10px;
+    }
+    .form-select:focus {
+      border-color: #e60000;
+      box-shadow: none;
+    }
+    .form-select option {
+      background-color: #1a1a1a;
+      color: #f5f5f5;
+    }
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+
+  <h1 class="text-center mb-4">Carros disponíveis para aluguel</h1>
+
+  <!-- ========================= FILTROS ========================= -->
+  <form method="GET" class="filter-box">
+
+    <div class="row g-3">
+
+      <div class="col-md-3">
+        <label>Categoria</label>
+        <select name="categoria" class="form-select">
+          <option value="">Todas</option>
+          <option>Pequeno</option>
+          <option>Sedan</option>
+          <option>Van/Familiar</option>
+          <option>Esportivo / Coupé</option>
+          <option>Luxo</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Transmissão</label>
+        <select name="transmissao" class="form-select">
+          <option value="">Ambas</option>
+          <option>Automático</option>
+          <option>Manual</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Tipo de veículo</label>
+        <select name="tipo" class="form-select">
+          <option value="">Todos</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Quantidade de pessoas</label>
+        <select name="pessoas" class="form-select">
+          <option value="">Qualquer</option>
+          <option>1-4</option>
+          <option>5-6</option>
+          <option>7+</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Valor mínimo</label>
+        <input type="number" class="form-control" name="preco_min" placeholder="€ 0">
+      </div>
+
+      <div class="col-md-3">
+        <label>Valor máximo</label>
+        <input type="number" class="form-control" name="preco_max" placeholder="Ex: 300">
+      </div>
+
+      <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+      </div>
+
+      <div class="col-md-3 d-flex align-items-end">
+        <a href="{{ url_for('view_cars') }}" class="btn btn-secondary w-100">Limpar</a>
+      </div>
+
+    </div>
+  </form>
+  <!-- =========================================================== -->
+
+  <div class="row">
+    {% if carros %}
+      {% for carro in carros %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="{{ url_for('static', filename=carro.image) }}" alt="{{ carro.modelo }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ carro.marca }} {{ carro.modelo }}</h5>
+            <p class="card-text mb-2">
+              <strong>Ano:</strong> {{ carro.ano }} <br>
+              <strong>Categoria:</strong> {{ carro.categoria }} <br>
+              <strong>Transmissão:</strong> {{ carro.transmissao }} <br>
+              <strong>Capacidade:</strong> {{ carro.capacidade }} pessoas <br>
+              <span class="price">💶 {{ carro.preco_diaria }} / dia</span>
+            </p>
+            {% if current_user.is_authenticated %}
+              <a href="{{ url_for('detalhes_carro', id=carro.id) }}" class="btn btn-primary w-100">Ver Detalhes</a>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="btn btn-secondary w-100">Fazer login para alugar</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12 text-center my-5">
+        <h4>Nenhum carro disponível para os filtros selecionados 😔</h4>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

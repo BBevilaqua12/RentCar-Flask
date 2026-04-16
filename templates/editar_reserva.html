@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Reserva — Luxury Wheels{% endblock %}
+
+{% block extra_css %}
+    .edit-section {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+    .edit-card {
+      background: #1a1a1a;
+      border: 1px solid #b30000;
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+    }
+    .edit-card h2 {
+      color: #e60000;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+    .form-label {
+      color: #ddd;
+      font-weight: 500;
+    }
+    .form-control {
+      background: #111;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 10px;
+    }
+    .form-control:focus {
+      border-color: #e60000;
+      box-shadow: 0 0 8px rgba(230, 0, 0, 0.3);
+      background: #111;
+      color: #fff;
+    }
+    .info-box {
+      background: #151515;
+      border-left: 3px solid #e60000;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+    .info-box p {
+      margin: 5px 0;
+      color: #ccc;
+    }
+{% endblock %}
+
+{% block content %}
+<div class="edit-section">
+  <div class="edit-card">
+    <h2><i class="fa-solid fa-edit me-2"></i>Editar Reserva #{{ reserva.id }}</h2>
+
+    <!-- Informações da Reserva -->
+    <div class="info-box">
+      <p><strong>🚗 Carro:</strong> {{ reserva.carro.marca }} {{ reserva.carro.modelo }}</p>
+      <p><strong>💶 Preço/dia:</strong> €{{ reserva.carro.preco_diaria }}</p>
+    </div>
+
+    <form method="POST">
+      <div class="mb-3">
+        <label for="data_inicio" class="form-label">Nova Data de Início</label>
+        <input type="date" id="data_inicio" name="data_inicio" class="form-control" value="{{ reserva.data_inicio }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="data_fim" class="form-label">Nova Data de Devolução</label>
+        <input type="date" id="data_fim" name="data_fim" class="form-control" value="{{ reserva.data_fim }}" required>
+      </div>
+
+      <button type="submit" class="btn btn-custom w-100">Salvar Alterações</button>
+      <a href="{{ url_for('minhas_reservas') }}" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

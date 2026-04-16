@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Início — Luxury Wheels{% endblock %}
+
+{% block extra_css %}
+    /* ===== HERO / BANNER ===== */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('{{ url_for("static", filename="images/inner-page-bg.jpg") }}') no-repeat center center / cover;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .page-list a {
+      color: #e60000;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .page-list a:hover {
+      text-decoration: underline;
+    }
+{% endblock %}
+
+{% block content %}
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <h2>Dirija o seu Sonho</h2>
+      <p class="mt-3 text-light fs-5">Os carros mais potentes e luxuosos — disponíveis para você.</p>
+      <a href="{{ url_for('view_cars') }}" class="btn btn-custom mt-4"><i class="fa-solid fa-car me-2"></i>Ver Carros</a>
+    </div>
+  </section>
+{% endblock %}
